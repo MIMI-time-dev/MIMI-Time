@@ -37,6 +37,7 @@ https://mimitimefan03.pythonanywhere.com/Rules
 
 ゆーさぶ/yu-sabu
 
+※ GitHub上では「fuyu」の名義を使用しています。
 ## 備考
 
 このプロジェクトは作者が初めて制作した個人作品です。
