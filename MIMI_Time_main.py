@@ -305,7 +305,7 @@ ALL_VIDEOS = [
     "HYCIcLqwxMs",
     "gJqB_1FabqM",
     "uJ7l43Sz7Q4",
-    "y7U_Fo_jyQI",
+    "i6T-vVjeYZI",
     
 
 ]
@@ -444,7 +444,7 @@ VIDEO_TITLES = {
     "HYCIcLqwxMs":"『19歳の未来駅』/MIMI feat.初音ミク",
     "gJqB_1FabqM":"『パメラの舞踏』/ MIMI",
     "uJ7l43Sz7Q4":"Nexus ! / MIMI",
-    "y7U_Fo_jyQI":"Athena's Paragraph / MIMI",
+    "i6T-vVjeYZI":"Athena's Paragraph / MIMI",
     }
 
 ALBUM_VIDEO_IDS = {
@@ -461,7 +461,7 @@ HIDEAWAY_VIDEO_IDS = {
     "HYCIcLqwxMs",
     "gJqB_1FabqM",
     "uJ7l43Sz7Q4",
-    "y7U_Fo_jyQI",
+    "i6T-vVjeYZI",
     }
 
 SONG_LIST = [
