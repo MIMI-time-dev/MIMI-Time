@@ -2,6 +2,7 @@ import os, sys
 sys.path.append(os.path.dirname(__file__))
 
 from flask import Flask, render_template_string, request, session,send_from_directory
+from flask import Flask, render_template, render_template_string, request, session, send_from_directory
 from datetime import datetime, timezone, timedelta
 import secrets
 import random
@@ -179,6 +180,7 @@ BG_COLOR = {
 # 動画ID------------------------------------------------------
 ALL_VIDEOS = [
     #最新曲---------------------------------------------------
+    "_ZqqeblANwE",#よるつむぎ
     "cWzvufnE7v4",
     "W0ciY8weggg",
     "R0b-kJSwUxY",
@@ -319,6 +321,9 @@ ALL_VIDEOS = [
 # メイン用タイトル辞書------------------------------------------
 VIDEO_TITLES = {
     #最新曲---------------------------------------------------
+#よるつむぎ（プロジェクト）
+    "_ZqqeblANwE":"よるつむぎ - 想い咲き（OFFICIAL VIDEO)",
+#----------------------------------------------------------------------
     "cWzvufnE7v4":"【原神 / 氷の女皇 アナスターシャ】『 もうちょっと 』/ MIMI feat. saewool",
     "W0ciY8weggg":"『 アフター・フレーバー 』/ MIMI feat. GUMI",
     "R0b-kJSwUxY":"【鳴潮/モーニエ】『風の名前』/ MIMI feat.ヰ世界情緒",
@@ -449,6 +454,10 @@ VIDEO_TITLES = {
     "i6T-vVjeYZI":"Athena's Paragraph / MIMI",
     }
 
+yorutsumugi_pr_VIDEO_IDS = {
+    "_ZqqeblANwE",
+    }
+
 ALBUM_VIDEO_IDS = {
     "spoQeZea7s8",
     "56Na2tuPOXs",
@@ -478,6 +487,10 @@ SONG_LIST = [
                 *(
                     ["hideaway"]
                     if video_id in HIDEAWAY_VIDEO_IDS else []
+                ),
+                *(
+                    ["yorutsumugi_pr"]
+                    if video_id in yorutsumugi_pr_VIDEO_IDS else []
                 ),
             ],
         }
@@ -1194,49 +1207,68 @@ body.late-night .main-btn {
   margin-top: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-height: 220px;
+  gap: 6px;
+  max-height: 300px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 2px 3px 2px 1px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 
 .song-list-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.055);
 }
 
 .song-list-title-row {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-start;
   flex: 1;
   min-width: 0;
 }
 
 .song-list-title {
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.4;
+  flex: none;
+  width: 100%;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: rgba(255,255,255,0.96);
-  word-break: break-word;
+  overflow-wrap: anywhere;
   font-weight: 500;
+}
+
+.song-list-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.song-list-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  max-width: 88px;
 }
 
 .song-list-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: rgba(255,255,255,0.22);
   border: 1px solid rgba(255,255,255,0.3);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1248,13 +1280,14 @@ body.late-night .main-btn {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 4px 8px;
+  margin-top: 0;
+  padding: 3px 7px;
   border-radius: 999px;
   background: rgba(255,255,255,0.2);
   border: 1px solid rgba(255,255,255,0.24);
   color: #ffffff;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -1479,6 +1512,10 @@ font-weight:500;
     background: rgba(255,255,255,0.22);
 }
 
+.song-list-badge.yorutsumugi_pr{
+    background: rgba(255,255,255,0.22);
+}
+
 .song-list-badge.hideaway{
     background: #7b5cff;
     border: 1px solid #9c89ff;
@@ -1518,23 +1555,29 @@ font-weight:500;
 <div class="song-list-item">
   <span class="song-list-title-row">
     <span class="song-list-title">{{ song.title }}</span>
+  </span>
 
+  <span class="song-list-side">
+    <a class="song-list-link"
+       href="https://www.youtube.com/watch?v={{ song.id }}"
+       target="_blank"
+       rel="noopener noreferrer">
+       YouTube
+    </a>
+    <span class="song-list-badges">
     {% if 'album' in song.categories %}
     <span class="song-list-badge album">アルバム曲</span>
+    {% endif %}
+
+    {% if 'yorutsumugi_pr' in song.categories %}
+    <span class="song-list-badge yorutsumugi_pr">よるつむぎ</span>
     {% endif %}
 
     {% if 'hideaway' in song.categories %}
     <span class="song-list-badge hideaway">隠れ家</span>
     {% endif %}
-
+    </span>
   </span>
-
-  <a class="song-list-link"
-     href="https://www.youtube.com/watch?v={{ song.id }}"
-     target="_blank"
-     rel="noopener noreferrer">
-     YouTube
-  </a>
 </div>
 {% endfor %}
   </div>
