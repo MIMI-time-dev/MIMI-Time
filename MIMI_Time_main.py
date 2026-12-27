@@ -1706,7 +1706,6 @@ target="_blank">
     <div class="credit-note">
         このサイトはMIMIさんの非公式ファンサイトです。<br>
         動画は、YouTube公式の埋め込み機能を使用しています。<br>
-        詳細は公式サイトをご確認ください。
     </div>
 <div class="credit-links">
     <div class="official-link">
@@ -1723,11 +1722,10 @@ target="_blank">
 </div>
 
 <div class="footer-license">
-  © MIMI Time/yu-sabu<br><br>
   <span>  
-    楽曲およびジャケット画像の著作権は<br>それぞれの権利者に帰属します。
+    楽曲およびジャケット画像の著作権は<br>それぞれの権利者に帰属します。<br><br>
    </span>
-  
+    © MIMI Time/yu-sabu<br><br>
 </div>
 </div>
 
