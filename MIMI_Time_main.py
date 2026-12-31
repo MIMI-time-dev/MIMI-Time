@@ -728,7 +728,7 @@ h1 {
         <div class="eyebrow">MIMI 10th Anniversary Edition</div>
         <h1>MIMI Time</h1>
         <p class="lead">
-                MIMI Timeをご利用の皆さまへ。<br>
+                Happy New Year 2027!<br>
                 今日という時間が、あなたにとって<br>
                 大切な一曲と出会えますように。<br>
                 To all MIMI Time users.<br>
