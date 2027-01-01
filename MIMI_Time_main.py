@@ -533,236 +533,214 @@ SONG_LIST = [
 #移動中表示-------------------------------------------
 
 LOADING_HTML = """
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f3ee">
+  <meta name="description" content="MIMI Timeは、MIMIさんの楽曲にふと出会うための場所です。今日という時間が、あなたにとって大切な一曲と出会えますように。">
+  <title>Happy New Year 2027! | MIMI Time</title>
 
-<link rel="icon" href="/icon.png?v=2">
-<link rel="apple-touch-icon" href="/icon.png?v=2">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0B0B1A">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
+  >
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIMI Time</title>
-<meta name="description" content="MIMI Timeは、MIMIさんの楽曲にふと出会うための場所です。今日という時間が、あなたにとって大切な一曲と出会えますように。">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root {
-    color-scheme: dark;
-    --bg-start: #111827;
-    --bg-end: #314a76;
-    --panel: rgba(255, 255, 255, 0.07);
-    --border: rgba(255, 255, 255, 0.14);
-    --text: #f8fafc;
-    --muted: rgba(248, 250, 252, 0.8);
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: 'Zen Maru Gothic', sans-serif;
-    color: var(--text);
-    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
-}
-
-.hero {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: clamp(16px, 3vw, 28px);
-}
-
-.panel {
-    width: min(100%, 780px);
-    padding: clamp(24px, 4vw, 36px);
-    border-radius: 24px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.16);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    text-align: center;
-}
-
-.eyebrow {
-    display: inline-block;
-    margin-bottom: 10px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    letter-spacing: 0.08em;
-    background: rgba(255,255,255,0.08);
-    color: var(--muted);
-}
-
-h1 {
-    margin: 0 0 10px;
-    font-size: clamp(1.75rem, 4.2vw, 2.8rem);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-}
-
-.lead {
-    margin: 0 auto 20px;
-    max-width: 620px;
-    font-size: clamp(0.95rem, 2vw, 1.08rem);
-    line-height: 1.7;
-    color: var(--muted);
-}
-
-.cta-btn {
-    appearance: none;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 10px 18px;
-    font-size: clamp(0.88rem, 1.8vw, 0.95rem);
-    font-weight: 500;
-    color: rgba(248,250,252,0.95);
-    background: rgba(255,255,255,0.06);
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
-    box-shadow: none;
-    opacity: 0.95;
-}
-
-.cta-btn:hover,
-.cta-btn:focus-visible {
-    transform: translateY(-1px);
-    background: rgba(255,255,255,0.12);
-    opacity: 1;
-}
-
-.section {
-    padding: clamp(8px, 2.5vw, 20px) clamp(16px, 4vw, 32px) 40px;
-}
-
-.content {
-    width: min(100%, 900px);
-    margin: 0 auto;
-    display: grid;
-    gap: 16px;
-    margin-top: -16px;
-}
-
-.card {
-    padding: clamp(18px, 3vw, 24px);
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.05);
-    box-shadow: none;
-}
-
-.card h2 {
-    margin: 0 0 8px;
-    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-}
-
-.card p {
-    margin: 0;
-    font-size: clamp(0.9rem, 1.7vw, 1rem);
-    line-height: 1.75;
-    color: var(--muted);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 16px;
-}
-
-.grid .card {
-    padding: 16px;
-}
-
-.loading-overlay {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(2, 6, 23, 0.82);
-    z-index: 1000;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-}
-
-.loading-text {
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    margin: 0;
-    color: #f8fafc;
-}
-
-.dots {
-    display: inline-block;
-    animation: blink 1.1s infinite;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
-}
-
-@media (max-width: 768px) {
-    .grid {
-        grid-template-columns: 1fr;
+  <style>
+    @font-face {
+      font-family: "Chikugo2027";
+      src:
+        url("./GenEiChikugoMincho-R.ttf") format("truetype"),
+        local("源暎ちくご明朝 v3"),
+        local("GenEi Chikugo Mincho v3"),
+        local("GenEiChikugoMincho-R"),
+        local("源暎ちくご明朝");
+      font-weight: 400;
+      font-display: swap;
     }
 
-    .panel {
-        border-radius: 22px;
+    * {
+      box-sizing: border-box;
     }
 
-    .hero {
-        padding: 14px;
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 36px 12px;
+      display: grid;
+      place-items: center;
+      background: #f9f3ee;
+      color: #51423e;
+      font:
+        500 16px/1.9 "Zen Maru Gothic",
+        "Hiragino Maru Gothic ProN",
+        sans-serif;
+      text-align: center;
     }
-}
-</style>
+
+    main {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .year {
+      display: inline-block;
+      position: relative;
+      color: #ab423b;
+      font:
+        normal clamp(76px, 23vw, 146px)/1 "Chikugo2027",
+        "Zen Maru Gothic",
+        serif;
+      letter-spacing: 0.025em;
+    }
+
+    .year span {
+      display: inline-block;
+      animation: lift 0.55s ease-out backwards;
+    }
+
+    .year span:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .year span:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .year span:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      color: #93433b;
+      font:
+        normal clamp(20px, 5vw, 30px)/1.4 "Chikugo2027",
+        "Zen Maru Gothic",
+        serif;
+      letter-spacing: 0.085em;
+      animation: lift 0.55s 0.4s backwards;
+    }
+
+    section {
+      animation: lift 0.55s 0.65s backwards;
+    }
+
+    p {
+      margin: 0;
+      font-size: clamp(14px, 4vw, 18px);
+      letter-spacing: 0.045em;
+    }
+
+    p[lang] {
+      margin: 14px 0 32px;
+      color: #796158;
+      font:
+        500 clamp(15px, 3.8vw, 18px)/1.5 "Zen Maru Gothic",
+        sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 11px 27px;
+      border-radius: 32px;
+      background: #a63f38;
+      color: white;
+      font-size: 15px;
+      text-decoration: none;
+      animation: lift 0.5s 0.95s backwards;
+    }
+
+    a:hover {
+      background: #89332e;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #79492d;
+      outline-offset: 4px;
+      animation: none;
+    }
+
+    a::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 1px 1px 0 0;
+      transform: rotate(45deg);
+    }
+
+    @keyframes lift {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .year span,
+      h1,
+      section,
+      a {
+        animation: none;
+      }
+    }
+
+    .brand {
+      margin: 0 0 18px;
+      font:
+        700 clamp(20px, 5vw, 26px)/1.4 "Zen Maru Gothic",
+        sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .line {
+      width: 140px;
+      height: 1px;
+      margin: 28px auto;
+      background: #c49b56;
+    }
+  </style>
 </head>
+
 <body>
-<div class="hero">
-    <div class="panel">
-        <div class="eyebrow">MIMI 10th Anniversary Edition</div>
-        <h1>MIMI Time</h1>
-        <p class="lead">
-                Happy New Year 2027!<br>
-                今日という時間が、あなたにとって<br>
-                大切な一曲と出会えますように。<br>
-                To all MIMI Time users.<br>
-                May today be the day you discover a song that’s special to you.
-        </p>
-        <button class="cta-btn" id="proceedBtn" type="button">MIMI Timeに進む</button>
+  <main>
+    <p class="brand">MIMI Time</p>
+
+    <div class="year" aria-hidden="true">
+      <span>2</span><span>0</span><span>2</span><span>7</span>
     </div>
-</div>
 
-<div class="loading-overlay" id="loadingOverlay" aria-live="polite">
-    <p class="loading-text">MIMI Timeに移動中<span class="dots">...</span></p>
-</div>
+    <h1 lang="en" aria-label="Happy New Year 2027!">Happy New Year!</h1>
 
-<script>
-const proceedBtn = document.getElementById('proceedBtn');
-const loadingOverlay = document.getElementById('loadingOverlay');
+    <section>
+      <div class="line" aria-hidden="true"></div>
+      <p>
+        今年も、あなたにとって<br>
+        大切な一曲と出会えますように。
+      </p>
+      <p lang="en">
+        May you discover a song<br>
+        that feels special to you this year.
+      </p>
+    </section>
 
-proceedBtn.addEventListener('click', () => {
-    loadingOverlay.style.display = 'flex';
+    <a href="/main">MIMI Timeに進む</a>
+  </main>
 
-    window.setTimeout(() => {
-        window.location.href = '/main';
-    }, 900);
-});
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/service-worker.js");
-}
-</script>
-
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("a").href = "/main";
+    }
+  </script>
 </body>
 </html>
+
 """
 # HTML--------------------------------------------------------
 HTML = """
