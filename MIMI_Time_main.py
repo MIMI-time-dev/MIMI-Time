@@ -705,6 +705,35 @@ LOADING_HTML = """
       margin: 28px auto;
       background: #c49b56;
     }
+
+    .loading-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.82);
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.loading-text {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    margin: 0;
+    color: #f8fafc;
+}
+
+.dots {
+    display: inline-block;
+    animation: blink 1.1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
   </style>
 </head>
 
@@ -733,11 +762,33 @@ LOADING_HTML = """
     <a href="/main">MIMI Timeに進む</a>
   </main>
 
+    <a href="/main" id="proceedBtn">MIMI Timeに進む</a>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay" aria-live="polite">
+    <p class="loading-text">
+      MIMI Timeに移動中<span class="dots">...</span>
+    </p>
+  </div>
+
   <script>
-    if (location.protocol === "file:") {
-      document.querySelector("a").href = "/main";
-    }
+    const proceedBtn = document.getElementById('proceedBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    proceedBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      loadingOverlay.style.display = 'flex';
+
+      setTimeout(() => {
+        window.location.href = '/main';
+      }, 900);
+    });
+
+    window.addEventListener('pageshow', () => {
+      loadingOverlay.style.display = 'none';
+    });
   </script>
+  
 </body>
 </html>
 
