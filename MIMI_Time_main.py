@@ -759,9 +759,6 @@ LOADING_HTML = """
       </p>
     </section>
 
-    <a href="/main">MIMI Timeに進む</a>
-  </main>
-
     <a href="/main" id="proceedBtn">MIMI Timeに進む</a>
   </main>
 
